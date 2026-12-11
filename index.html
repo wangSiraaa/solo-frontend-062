@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231d4ed8'/%3E%3Ctext x='8' y='12' font-size='10' text-anchor='middle' fill='white' font-family='sans-serif'%3E%E6%8E%92%3C/text%3E%3C/svg%3E">
+<title>跨校区排课台 · 教室借用核准台 | FE-SEC-062</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">排</span>
+      <div class="brand-text">
+        <strong>跨校区排课与教室借用核准台</strong>
+        <span>本地单机版 · 零依赖 · 键鼠同一冲突判定</span>
+      </div>
+    </div>
+    <nav class="mainnav" role="tablist" aria-label="主导航">
+      <button type="button" class="nav-btn" data-route="depts" role="tab" data-testid="nav-depts">院系课表</button>
+      <button type="button" class="nav-btn" data-route="borrow" role="tab" data-testid="nav-borrow">教室借用核准</button>
+      <button type="button" class="nav-btn" data-route="selftest" role="tab" data-testid="nav-selftest">十轮自检</button>
+    </nav>
+    <div class="topmeta" title="教室冲突矩阵修订号：任何落盘的移动/撤销都会递增">
+      <span class="meta-dot" aria-hidden="true"></span>
+      冲突矩阵修订 <b data-matrix-rev>r0</b>
+      <span class="meta-sep">|</span>
+      <span data-save-state>已落盘</span>
+    </div>
+  </header>
+
+  <main id="view" class="view" data-testid="view"><!-- 视图由 js/app.js 路由渲染；进站默认院系列表 --></main>
+
+  <!-- 全局唯一拖拽浮层：全程复用，空闲即隐藏并清空，绝不按轮次新建 -->
+  <div id="drag-layer" class="drag-layer" data-drag-layer hidden></div>
+  <div id="toast-host" class="toast-host" aria-live="polite" aria-atomic="false"></div>
+  <div id="live-region" class="sr-only" aria-live="polite"></div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/drag.js"></script>
+<script src="js/schedule.js"></script>
+<script src="js/borrow.js"></script>
+<script src="js/selftest.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
